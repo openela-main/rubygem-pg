@@ -3,7 +3,7 @@
 
 Name: rubygem-%{gem_name}
 Version: 1.5.4
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: A Ruby interface to the PostgreSQL RDBMS
 License: (BSD-2-Clause OR Ruby) AND PostgreSQL
 URL: https://github.com/ged/ruby-pg
@@ -27,6 +27,10 @@ Patch1: rubygem-pg-1.5.4-Explicitly-retype-timespec-fields-to-int64_t.patch
 # https://github.com/ged/ruby-pg/issues/545
 # https://github.com/ged/ruby-pg/pull/548
 Patch2: rubygem-pg-1.5.4-Fix-possible-buffer-overflows-on-32-bit-systems.patch
+# Use a compatible connection encoding in spec.
+# https://github.com/ged/ruby-pg/issues/628
+# https://github.com/ged/ruby-pg/commit/dd138ecf313274cc6a5481071bf301dc8c5139d8
+Patch3: rubygem-pg-1.6.0-Use-a-connection-encoding-compatible-to-M-hre.patch
 # ext/pg_text_decoder.c
 Requires: rubygem(bigdecimal)
 # lib/pg/text_{de,en}coder.rb
@@ -61,6 +65,10 @@ Documentation for %{name}.
 %patch -P 0 -p1
 %patch -P 1 -p1
 %patch -P 2 -p1
+
+pushd %{_builddir}
+%patch 3 -p1
+popd
 
 %build
 # Create the gem as gem install only works on a gem file
@@ -133,6 +141,10 @@ popd
 %exclude %{gem_instdir}/translation
 
 %changelog
+* Tue Mar 24 2026 Jarek Prokop <jprokop@redhat.com> -1.5.4-2
+- Fix encoding issue in spec suite.
+  Resolves: RHEL-159200
+
 * Fri Jan 19 2024 Jarek Prokop <jprokop@redhat.com> - 1.5.4-1
 - Upgrade to pg 1.5.4.
   Related: RHEL-17089
