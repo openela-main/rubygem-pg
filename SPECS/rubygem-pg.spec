@@ -143,7 +143,7 @@ popd
 %changelog
 * Tue Mar 24 2026 Jarek Prokop <jprokop@redhat.com> -1.5.4-2
 - Fix encoding issue in spec suite.
-  Resolves: RHEL-159200
+  Resolves: RHEL-159199
 
 * Fri Jan 19 2024 Jarek Prokop <jprokop@redhat.com> - 1.5.4-1
 - Upgrade to pg 1.5.4.
